@@ -23,10 +23,21 @@
 
   <p class="link">Ou copie e cole no navegador:<br>https://chat.whatsapp.com/Ckv6Lv4imykBbi6j8Et1tE</p>
 
-  <script>
-    setTimeout(function () {
-      window.location.href = "whatsapp://chat?code=Ckv6Lv4imykBbi6j8Et1tE";
-    }, 400);
+    <script>
+    var code = "Ckv6Lv4imykBbi6j8Et1tE";
+    var appLink = "whatsapp://chat?code=" + code;
+    var webLink = "https://chat.whatsapp.com/" + code;
+    var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var btn = document.querySelector(".btn");
+
+    if (isMobile) {
+      btn.href = appLink;
+      setTimeout(function () { window.location.href = appLink; }, 400);
+    } else {
+      btn.href = webLink;
+      btn.target = "_blank";
+      window.location.href = webLink;
+    }
   </script>
 </body>
 </html>
